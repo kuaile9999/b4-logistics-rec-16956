@@ -1,0 +1,45 @@
+test_01_seed_manifests_count (test_outputs.RouteRecoverTests.test_01_seed_manifests_count) ... ok
+test_02_seed_stuck_candidates_in_transit (test_outputs.RouteRecoverTests.test_02_seed_stuck_candidates_in_transit) ... ok
+test_03_get_manifest_legacy_keys (test_outputs.RouteRecoverTests.test_03_get_manifest_legacy_keys) ... ok
+test_04_list_manifests_filter_status (test_outputs.RouteRecoverTests.test_04_list_manifests_filter_status) ... ok
+test_05_get_unknown_manifest_raises (test_outputs.RouteRecoverTests.test_05_get_unknown_manifest_raises) ... ok
+test_06_create_manifest_v1_roundtrip (test_outputs.RouteRecoverTests.test_06_create_manifest_v1_roundtrip) ... ok
+test_07_fsm_table_present (test_outputs.RouteRecoverTests.test_07_fsm_table_present) ... ok
+test_08_dlq_seed_events_present (test_outputs.RouteRecoverTests.test_08_dlq_seed_events_present) ... ok
+test_09_create_manifest_rejects_non_positive_weight (test_outputs.RouteRecoverTests.test_09_create_manifest_rejects_non_positive_weight) ... ok
+test_10_create_manifest_rejects_non_positive_parcels (test_outputs.RouteRecoverTests.test_10_create_manifest_rejects_non_positive_parcels) ... ok
+test_11_create_manifest_rejects_unknown_hub_or_vehicle (test_outputs.RouteRecoverTests.test_11_create_manifest_rejects_unknown_hub_or_vehicle) ... ok
+test_12_create_manifest_normalizes_utc_timestamp (test_outputs.RouteRecoverTests.test_12_create_manifest_normalizes_utc_timestamp) ... ok
+test_13_create_manifest_rejects_naive_timestamp (test_outputs.RouteRecoverTests.test_13_create_manifest_rejects_naive_timestamp) ... ok
+test_14_manifest_fsm_valid_chain (test_outputs.RouteRecoverTests.test_14_manifest_fsm_valid_chain) ... ok
+test_15_manifest_fsm_rejects_invalid_transitions (test_outputs.RouteRecoverTests.test_15_manifest_fsm_rejects_invalid_transitions) ... ok
+test_16_manifest_cancel_marks_ledger_cancelled (test_outputs.RouteRecoverTests.test_16_manifest_cancel_marks_ledger_cancelled) ... ok
+test_17_acquire_lock_and_reject_oversell (test_outputs.RouteRecoverTests.test_17_acquire_lock_and_reject_oversell) ... ok
+test_18_acquire_lock_utc_normalization (test_outputs.RouteRecoverTests.test_18_acquire_lock_utc_normalization) ... ok
+test_19_reclaim_expired_locks_frees_orphan_capacity (test_outputs.RouteRecoverTests.test_19_reclaim_expired_locks_frees_orphan_capacity) ... ok
+test_20_reclaim_expired_locks_utc_cutoff_exact (test_outputs.RouteRecoverTests.test_20_reclaim_expired_locks_utc_cutoff_exact) ... ok
+test_21_reclaim_expired_locks_idempotent (test_outputs.RouteRecoverTests.test_21_reclaim_expired_locks_idempotent) ... ok
+test_22_recover_stuck_manifests_marks_3_stuck (test_outputs.RouteRecoverTests.test_22_recover_stuck_manifests_marks_3_stuck) ... ok
+test_23_recover_stuck_rejects_naive_and_negative_threshold (test_outputs.RouteRecoverTests.test_23_recover_stuck_rejects_naive_and_negative_threshold) ... ok
+test_24_acquire_lock_rejects_naive_and_negative_weight (test_outputs.RouteRecoverTests.test_24_acquire_lock_rejects_naive_and_negative_weight) ... ok
+test_25_dlq_replay_dedup_and_poison_quarantine (test_outputs.RouteRecoverTests.test_25_dlq_replay_dedup_and_poison_quarantine) ... ok
+test_26_dlq_replay_rerun_zero_duplicates (test_outputs.RouteRecoverTests.test_26_dlq_replay_rerun_zero_duplicates) ... ok
+test_27_dlq_replay_raise_on_corrupt_rolls_back (test_outputs.RouteRecoverTests.test_27_dlq_replay_raise_on_corrupt_rolls_back) ... ok
+test_28_dlq_replay_12_threads_idempotent (test_outputs.RouteRecoverTests.test_28_dlq_replay_12_threads_idempotent) ... ok
+test_29_dlq_checkpoint_advances_monotonically (test_outputs.RouteRecoverTests.test_29_dlq_checkpoint_advances_monotonically) ... ok
+test_30_dlq_poison_row_marked_status_poison (test_outputs.RouteRecoverTests.test_30_dlq_poison_row_marked_status_poison) ... ok
+test_31_dlq_duplicate_key_even_with_higher_seq (test_outputs.RouteRecoverTests.test_31_dlq_duplicate_key_even_with_higher_seq) ... ok
+test_32_dlq_empty_stream_returns_zeros (test_outputs.RouteRecoverTests.test_32_dlq_empty_stream_returns_zeros) ... ok
+test_33_recon_detects_capacity_drift (test_outputs.RouteRecoverTests.test_33_recon_detects_capacity_drift) ... ok
+test_34_recon_detects_parcel_count_mismatch (test_outputs.RouteRecoverTests.test_34_recon_detects_parcel_count_mismatch) ... ok
+test_35_full_recovery_atomic_rollback_on_locks_failure (test_outputs.RouteRecoverTests.test_35_full_recovery_atomic_rollback_on_locks_failure) ... ok
+test_36_full_recovery_atomic_rollback_on_dlq_failure (test_outputs.RouteRecoverTests.test_36_full_recovery_atomic_rollback_on_dlq_failure) ... ok
+test_37_audit_chain_detects_forged_prev_hash (test_outputs.RouteRecoverTests.test_37_audit_chain_detects_forged_prev_hash) ... ok
+test_38_audit_chain_detects_payload_tamper (test_outputs.RouteRecoverTests.test_38_audit_chain_detects_payload_tamper) ... ok
+test_39_recon_ignores_cancelled_manifest_in_parcel_totals (test_outputs.RouteRecoverTests.test_39_recon_ignores_cancelled_manifest_in_parcel_totals) ... ok
+test_40_end_to_end_full_recovery_all_3_incidents (test_outputs.RouteRecoverTests.test_40_end_to_end_full_recovery_all_3_incidents) ... ok
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.284s
+
+OK

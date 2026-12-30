@@ -1,0 +1,157 @@
+{
+  "started_at": "2026-12-30T13:38:10.800048+00:00",
+  "finished_at": "2026-12-30T13:38:16.240529+00:00",
+  "total_mutants": 12,
+  "killed": 12,
+  "survived": 0,
+  "kill_rate_pct": 100.0,
+  "mutants": [
+    {
+      "mutant_id": "M01",
+      "file": "dispatch_worker.py",
+      "description": "Skip stuck manifest recovery transition",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 516,
+      "killing_tests": [
+        "test_40_end_to_end_full_recovery_all_3_incidents"
+      ]
+    },
+    {
+      "mutant_id": "M02",
+      "file": "dlq_replay.py",
+      "description": "Bypass DLQ idempotency deduplication check",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 465,
+      "killing_tests": [
+        "test_25_dlq_replay_dedup_and_poison_quarantine",
+        "test_26_dlq_replay_rerun_zero_duplicates",
+        "test_27_dlq_replay_raise_on_corrupt_rolls_back",
+        "test_28_dlq_replay_12_threads_idempotent",
+        "test_29_dlq_checkpoint_advances_monotonically",
+        "test_30_dlq_poison_row_marked_status_poison",
+        "test_31_dlq_duplicate_key_even_with_higher_seq",
+        "test_36_full_recovery_atomic_rollback_on_dlq_failure",
+        "test_40_end_to_end_full_recovery_all_3_incidents"
+      ]
+    },
+    {
+      "mutant_id": "M03",
+      "file": "dispatch_worker.py",
+      "description": "Skip releasing vehicle reserved_kg on expired lock reclaim",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 463,
+      "killing_tests": [
+        "test_19_reclaim_expired_locks_frees_orphan_capacity",
+        "test_40_end_to_end_full_recovery_all_3_incidents"
+      ]
+    },
+    {
+      "mutant_id": "M04",
+      "file": "incident_ctl.py",
+      "description": "Break atomic recovery transaction (commit each step separately)",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 431,
+      "killing_tests": [
+        "test_35_full_recovery_atomic_rollback_on_locks_failure",
+        "test_36_full_recovery_atomic_rollback_on_dlq_failure"
+      ]
+    },
+    {
+      "mutant_id": "M05",
+      "file": "recon_checker.py",
+      "description": "Ignore parcel ledger mismatch in reconciler",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 429,
+      "killing_tests": [
+        "test_34_recon_detects_parcel_count_mismatch"
+      ]
+    },
+    {
+      "mutant_id": "M06",
+      "file": "dlq_replay.py",
+      "description": "Skip advancing replay checkpoint last_seq",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 440,
+      "killing_tests": [
+        "test_25_dlq_replay_dedup_and_poison_quarantine",
+        "test_26_dlq_replay_rerun_zero_duplicates",
+        "test_29_dlq_checkpoint_advances_monotonically"
+      ]
+    },
+    {
+      "mutant_id": "M07",
+      "file": "db.py",
+      "description": "Ignore timezone offset during UTC normalization",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 423,
+      "killing_tests": [
+        "test_12_create_manifest_normalizes_utc_timestamp",
+        "test_18_acquire_lock_utc_normalization",
+        "test_20_reclaim_expired_locks_utc_cutoff_exact"
+      ]
+    },
+    {
+      "mutant_id": "M08",
+      "file": "incident_ctl.py",
+      "description": "Ignore prev_hash mismatch in audit chain",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 421,
+      "killing_tests": [
+        "test_37_audit_chain_detects_forged_prev_hash"
+      ]
+    },
+    {
+      "mutant_id": "M09",
+      "file": "manifest_store.py",
+      "description": "Bypass manifest FSM transition guard",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 433,
+      "killing_tests": [
+        "test_15_manifest_fsm_rejects_invalid_transitions"
+      ]
+    },
+    {
+      "mutant_id": "M10",
+      "file": "manifest_store.py",
+      "description": "Allow non-positive weight_kg on manifest creation",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 502,
+      "killing_tests": [
+        "test_09_create_manifest_rejects_non_positive_weight"
+      ]
+    },
+    {
+      "mutant_id": "M11",
+      "file": "dlq_replay.py",
+      "description": "Silently swallow corrupt DLQ event even when raise_on_corrupt=True",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 449,
+      "killing_tests": [
+        "test_27_dlq_replay_raise_on_corrupt_rolls_back"
+      ]
+    },
+    {
+      "mutant_id": "M12",
+      "file": "manifest_store.py",
+      "description": "Break legacy v1 response key weight_kg",
+      "status": "KILLED",
+      "exit_code": 1,
+      "duration_ms": 428,
+      "killing_tests": [
+        "test_03_get_manifest_legacy_keys",
+        "test_06_create_manifest_v1_roundtrip"
+      ]
+    }
+  ]
+}

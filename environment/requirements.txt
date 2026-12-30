@@ -1,0 +1,2 @@
+# Zero mandatory runtime dependencies (Python 3.11+ stdlib only).
+pytest==8.3.4

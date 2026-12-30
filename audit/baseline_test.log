@@ -1,0 +1,383 @@
+test_01_seed_manifests_count (test_outputs.RouteRecoverTests.test_01_seed_manifests_count) ... ok
+test_02_seed_stuck_candidates_in_transit (test_outputs.RouteRecoverTests.test_02_seed_stuck_candidates_in_transit) ... ok
+test_03_get_manifest_legacy_keys (test_outputs.RouteRecoverTests.test_03_get_manifest_legacy_keys) ... ok
+test_04_list_manifests_filter_status (test_outputs.RouteRecoverTests.test_04_list_manifests_filter_status) ... ok
+test_05_get_unknown_manifest_raises (test_outputs.RouteRecoverTests.test_05_get_unknown_manifest_raises) ... ok
+test_06_create_manifest_v1_roundtrip (test_outputs.RouteRecoverTests.test_06_create_manifest_v1_roundtrip) ... ok
+test_07_fsm_table_present (test_outputs.RouteRecoverTests.test_07_fsm_table_present) ... ok
+test_08_dlq_seed_events_present (test_outputs.RouteRecoverTests.test_08_dlq_seed_events_present) ... ok
+test_09_create_manifest_rejects_non_positive_weight (test_outputs.RouteRecoverTests.test_09_create_manifest_rejects_non_positive_weight) ... FAIL
+test_10_create_manifest_rejects_non_positive_parcels (test_outputs.RouteRecoverTests.test_10_create_manifest_rejects_non_positive_parcels) ... FAIL
+test_11_create_manifest_rejects_unknown_hub_or_vehicle (test_outputs.RouteRecoverTests.test_11_create_manifest_rejects_unknown_hub_or_vehicle) ... FAIL
+test_12_create_manifest_normalizes_utc_timestamp (test_outputs.RouteRecoverTests.test_12_create_manifest_normalizes_utc_timestamp) ... FAIL
+test_13_create_manifest_rejects_naive_timestamp (test_outputs.RouteRecoverTests.test_13_create_manifest_rejects_naive_timestamp) ... FAIL
+test_14_manifest_fsm_valid_chain (test_outputs.RouteRecoverTests.test_14_manifest_fsm_valid_chain) ... ERROR
+test_15_manifest_fsm_rejects_invalid_transitions (test_outputs.RouteRecoverTests.test_15_manifest_fsm_rejects_invalid_transitions) ... ERROR
+test_16_manifest_cancel_marks_ledger_cancelled (test_outputs.RouteRecoverTests.test_16_manifest_cancel_marks_ledger_cancelled) ... ERROR
+test_17_acquire_lock_and_reject_oversell (test_outputs.RouteRecoverTests.test_17_acquire_lock_and_reject_oversell) ... ERROR
+test_18_acquire_lock_utc_normalization (test_outputs.RouteRecoverTests.test_18_acquire_lock_utc_normalization) ... ERROR
+test_19_reclaim_expired_locks_frees_orphan_capacity (test_outputs.RouteRecoverTests.test_19_reclaim_expired_locks_frees_orphan_capacity) ... ERROR
+test_20_reclaim_expired_locks_utc_cutoff_exact (test_outputs.RouteRecoverTests.test_20_reclaim_expired_locks_utc_cutoff_exact) ... ERROR
+test_21_reclaim_expired_locks_idempotent (test_outputs.RouteRecoverTests.test_21_reclaim_expired_locks_idempotent) ... ERROR
+test_22_recover_stuck_manifests_marks_3_stuck (test_outputs.RouteRecoverTests.test_22_recover_stuck_manifests_marks_3_stuck) ... ERROR
+test_23_recover_stuck_rejects_naive_and_negative_threshold (test_outputs.RouteRecoverTests.test_23_recover_stuck_rejects_naive_and_negative_threshold) ... ERROR
+test_24_acquire_lock_rejects_naive_and_negative_weight (test_outputs.RouteRecoverTests.test_24_acquire_lock_rejects_naive_and_negative_weight) ... ERROR
+test_25_dlq_replay_dedup_and_poison_quarantine (test_outputs.RouteRecoverTests.test_25_dlq_replay_dedup_and_poison_quarantine) ... ERROR
+test_26_dlq_replay_rerun_zero_duplicates (test_outputs.RouteRecoverTests.test_26_dlq_replay_rerun_zero_duplicates) ... ERROR
+test_27_dlq_replay_raise_on_corrupt_rolls_back (test_outputs.RouteRecoverTests.test_27_dlq_replay_raise_on_corrupt_rolls_back) ... ERROR
+test_28_dlq_replay_12_threads_idempotent (test_outputs.RouteRecoverTests.test_28_dlq_replay_12_threads_idempotent) ... FAIL
+test_29_dlq_checkpoint_advances_monotonically (test_outputs.RouteRecoverTests.test_29_dlq_checkpoint_advances_monotonically) ... ERROR
+test_30_dlq_poison_row_marked_status_poison (test_outputs.RouteRecoverTests.test_30_dlq_poison_row_marked_status_poison) ... ERROR
+test_31_dlq_duplicate_key_even_with_higher_seq (test_outputs.RouteRecoverTests.test_31_dlq_duplicate_key_even_with_higher_seq) ... ERROR
+test_32_dlq_empty_stream_returns_zeros (test_outputs.RouteRecoverTests.test_32_dlq_empty_stream_returns_zeros) ... ERROR
+test_33_recon_detects_capacity_drift (test_outputs.RouteRecoverTests.test_33_recon_detects_capacity_drift) ... ERROR
+test_34_recon_detects_parcel_count_mismatch (test_outputs.RouteRecoverTests.test_34_recon_detects_parcel_count_mismatch) ... ERROR
+test_35_full_recovery_atomic_rollback_on_locks_failure (test_outputs.RouteRecoverTests.test_35_full_recovery_atomic_rollback_on_locks_failure) ... ERROR
+test_36_full_recovery_atomic_rollback_on_dlq_failure (test_outputs.RouteRecoverTests.test_36_full_recovery_atomic_rollback_on_dlq_failure) ... ERROR
+test_37_audit_chain_detects_forged_prev_hash (test_outputs.RouteRecoverTests.test_37_audit_chain_detects_forged_prev_hash) ... ERROR
+test_38_audit_chain_detects_payload_tamper (test_outputs.RouteRecoverTests.test_38_audit_chain_detects_payload_tamper) ... ERROR
+test_39_recon_ignores_cancelled_manifest_in_parcel_totals (test_outputs.RouteRecoverTests.test_39_recon_ignores_cancelled_manifest_in_parcel_totals) ... ERROR
+test_40_end_to_end_full_recovery_all_3_incidents (test_outputs.RouteRecoverTests.test_40_end_to_end_full_recovery_all_3_incidents) ... ERROR
+
+======================================================================
+ERROR: test_14_manifest_fsm_valid_chain (test_outputs.RouteRecoverTests.test_14_manifest_fsm_valid_chain)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 119, in test_14_manifest_fsm_valid_chain
+    self.assertEqual(self.manifests.transition_manifest_status(m["id"], "in_transit")["status"], "in_transit")
+                     ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/manifest_store.py", line 79, in transition_manifest_status
+    raise NotImplementedError("Manifest FSM not implemented")
+NotImplementedError: Manifest FSM not implemented
+
+======================================================================
+ERROR: test_15_manifest_fsm_rejects_invalid_transitions (test_outputs.RouteRecoverTests.test_15_manifest_fsm_rejects_invalid_transitions)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 127, in test_15_manifest_fsm_rejects_invalid_transitions
+    self.manifests.transition_manifest_status("MAN-OK-04", "completed")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/manifest_store.py", line 79, in transition_manifest_status
+    raise NotImplementedError("Manifest FSM not implemented")
+NotImplementedError: Manifest FSM not implemented
+
+======================================================================
+ERROR: test_16_manifest_cancel_marks_ledger_cancelled (test_outputs.RouteRecoverTests.test_16_manifest_cancel_marks_ledger_cancelled)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 133, in test_16_manifest_cancel_marks_ledger_cancelled
+    self.manifests.transition_manifest_status("MAN-OK-04", "cancelled")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/manifest_store.py", line 79, in transition_manifest_status
+    raise NotImplementedError("Manifest FSM not implemented")
+NotImplementedError: Manifest FSM not implemented
+
+======================================================================
+ERROR: test_17_acquire_lock_and_reject_oversell (test_outputs.RouteRecoverTests.test_17_acquire_lock_and_reject_oversell)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 140, in test_17_acquire_lock_and_reject_oversell
+    lk = self.worker.acquire_lock("VEH-06", "MAN-OK-06", 50, "2026-12-30T20:00:00Z")
+  File "environment/app/dispatch_worker.py", line 21, in acquire_lock
+    raise NotImplementedError("UTC capacity lease acquisition not implemented")
+NotImplementedError: UTC capacity lease acquisition not implemented
+
+======================================================================
+ERROR: test_18_acquire_lock_utc_normalization (test_outputs.RouteRecoverTests.test_18_acquire_lock_utc_normalization)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 146, in test_18_acquire_lock_utc_normalization
+    lk = self.worker.acquire_lock("VEH-06", "MAN-OK-06", 10, "2026-12-30T19:00:00-05:00")
+  File "environment/app/dispatch_worker.py", line 21, in acquire_lock
+    raise NotImplementedError("UTC capacity lease acquisition not implemented")
+NotImplementedError: UTC capacity lease acquisition not implemented
+
+======================================================================
+ERROR: test_19_reclaim_expired_locks_frees_orphan_capacity (test_outputs.RouteRecoverTests.test_19_reclaim_expired_locks_frees_orphan_capacity)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 150, in test_19_reclaim_expired_locks_frees_orphan_capacity
+    res = self.worker.reclaim_expired_locks("2026-12-30T12:00:00Z")
+  File "environment/app/dispatch_worker.py", line 24, in reclaim_expired_locks
+    raise NotImplementedError("Expired orphan lock reclamation not implemented")
+NotImplementedError: Expired orphan lock reclamation not implemented
+
+======================================================================
+ERROR: test_20_reclaim_expired_locks_utc_cutoff_exact (test_outputs.RouteRecoverTests.test_20_reclaim_expired_locks_utc_cutoff_exact)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 162, in test_20_reclaim_expired_locks_utc_cutoff_exact
+    r0 = self.worker.reclaim_expired_locks("2026-12-30T16:59:59+08:00")
+  File "environment/app/dispatch_worker.py", line 24, in reclaim_expired_locks
+    raise NotImplementedError("Expired orphan lock reclamation not implemented")
+NotImplementedError: Expired orphan lock reclamation not implemented
+
+======================================================================
+ERROR: test_21_reclaim_expired_locks_idempotent (test_outputs.RouteRecoverTests.test_21_reclaim_expired_locks_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 169, in test_21_reclaim_expired_locks_idempotent
+    r1 = self.worker.reclaim_expired_locks("2026-12-30T12:00:00Z")
+  File "environment/app/dispatch_worker.py", line 24, in reclaim_expired_locks
+    raise NotImplementedError("Expired orphan lock reclamation not implemented")
+NotImplementedError: Expired orphan lock reclamation not implemented
+
+======================================================================
+ERROR: test_22_recover_stuck_manifests_marks_3_stuck (test_outputs.RouteRecoverTests.test_22_recover_stuck_manifests_marks_3_stuck)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 175, in test_22_recover_stuck_manifests_marks_3_stuck
+    res = self.worker.recover_stuck_manifests("2026-12-30T12:00:00Z", stale_after_minutes=120)
+  File "environment/app/dispatch_worker.py", line 27, in recover_stuck_manifests
+    raise NotImplementedError("Stuck manifest recovery not implemented")
+NotImplementedError: Stuck manifest recovery not implemented
+
+======================================================================
+ERROR: test_23_recover_stuck_rejects_naive_and_negative_threshold (test_outputs.RouteRecoverTests.test_23_recover_stuck_rejects_naive_and_negative_threshold)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 182, in test_23_recover_stuck_rejects_naive_and_negative_threshold
+    self.worker.recover_stuck_manifests("2026-12-30T12:00:00")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/dispatch_worker.py", line 27, in recover_stuck_manifests
+    raise NotImplementedError("Stuck manifest recovery not implemented")
+NotImplementedError: Stuck manifest recovery not implemented
+
+======================================================================
+ERROR: test_24_acquire_lock_rejects_naive_and_negative_weight (test_outputs.RouteRecoverTests.test_24_acquire_lock_rejects_naive_and_negative_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 188, in test_24_acquire_lock_rejects_naive_and_negative_weight
+    self.worker.acquire_lock("VEH-06", "MAN-OK-06", -5, "2026-12-30T20:00:00Z")
+    ~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/dispatch_worker.py", line 21, in acquire_lock
+    raise NotImplementedError("UTC capacity lease acquisition not implemented")
+NotImplementedError: UTC capacity lease acquisition not implemented
+
+======================================================================
+ERROR: test_25_dlq_replay_dedup_and_poison_quarantine (test_outputs.RouteRecoverTests.test_25_dlq_replay_dedup_and_poison_quarantine)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 194, in test_25_dlq_replay_dedup_and_poison_quarantine
+    res = self.dlq.replay_dlq("main", as_of="2026-12-30T12:00:00Z")
+  File "environment/app/dlq_replay.py", line 22, in replay_dlq
+    raise NotImplementedError("Idempotent DLQ replay not implemented")
+NotImplementedError: Idempotent DLQ replay not implemented
+
+======================================================================
+ERROR: test_26_dlq_replay_rerun_zero_duplicates (test_outputs.RouteRecoverTests.test_26_dlq_replay_rerun_zero_duplicates)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 206, in test_26_dlq_replay_rerun_zero_duplicates
+    self.dlq.replay_dlq("main", as_of="2026-12-30T12:00:00Z")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/dlq_replay.py", line 22, in replay_dlq
+    raise NotImplementedError("Idempotent DLQ replay not implemented")
+NotImplementedError: Idempotent DLQ replay not implemented
+
+======================================================================
+ERROR: test_27_dlq_replay_raise_on_corrupt_rolls_back (test_outputs.RouteRecoverTests.test_27_dlq_replay_raise_on_corrupt_rolls_back)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 215, in test_27_dlq_replay_raise_on_corrupt_rolls_back
+    self.dlq.replay_dlq("main", as_of="2026-12-30T12:00:00Z", raise_on_corrupt=True)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/dlq_replay.py", line 22, in replay_dlq
+    raise NotImplementedError("Idempotent DLQ replay not implemented")
+NotImplementedError: Idempotent DLQ replay not implemented
+
+======================================================================
+ERROR: test_29_dlq_checkpoint_advances_monotonically (test_outputs.RouteRecoverTests.test_29_dlq_checkpoint_advances_monotonically)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 248, in test_29_dlq_checkpoint_advances_monotonically
+    self.assertEqual(self.dlq.get_checkpoint("main"), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "environment/app/dlq_replay.py", line 14, in get_checkpoint
+    raise NotImplementedError("Checkpoint reader not implemented")
+NotImplementedError: Checkpoint reader not implemented
+
+======================================================================
+ERROR: test_30_dlq_poison_row_marked_status_poison (test_outputs.RouteRecoverTests.test_30_dlq_poison_row_marked_status_poison)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 255, in test_30_dlq_poison_row_marked_status_poison
+    self.dlq.replay_dlq("main", as_of="2026-12-30T12:00:00Z")
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/dlq_replay.py", line 22, in replay_dlq
+    raise NotImplementedError("Idempotent DLQ replay not implemented")
+NotImplementedError: Idempotent DLQ replay not implemented
+
+======================================================================
+ERROR: test_31_dlq_duplicate_key_even_with_higher_seq (test_outputs.RouteRecoverTests.test_31_dlq_duplicate_key_even_with_higher_seq)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 265, in test_31_dlq_duplicate_key_even_with_higher_seq
+    r = self.dlq.replay_dlq("main", as_of="2026-12-30T12:00:00Z")
+  File "environment/app/dlq_replay.py", line 22, in replay_dlq
+    raise NotImplementedError("Idempotent DLQ replay not implemented")
+NotImplementedError: Idempotent DLQ replay not implemented
+
+======================================================================
+ERROR: test_32_dlq_empty_stream_returns_zeros (test_outputs.RouteRecoverTests.test_32_dlq_empty_stream_returns_zeros)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 270, in test_32_dlq_empty_stream_returns_zeros
+    r = self.dlq.replay_dlq("other_stream", as_of="2026-12-30T12:00:00Z")
+  File "environment/app/dlq_replay.py", line 22, in replay_dlq
+    raise NotImplementedError("Idempotent DLQ replay not implemented")
+NotImplementedError: Idempotent DLQ replay not implemented
+
+======================================================================
+ERROR: test_33_recon_detects_capacity_drift (test_outputs.RouteRecoverTests.test_33_recon_detects_capacity_drift)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 277, in test_33_recon_detects_capacity_drift
+    rec = self.recon.reconcile_fleet_and_parcels()
+  File "environment/app/recon_checker.py", line 12, in reconcile_fleet_and_parcels
+    raise NotImplementedError("Parity reconciler not implemented")
+NotImplementedError: Parity reconciler not implemented
+
+======================================================================
+ERROR: test_34_recon_detects_parcel_count_mismatch (test_outputs.RouteRecoverTests.test_34_recon_detects_parcel_count_mismatch)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 285, in test_34_recon_detects_parcel_count_mismatch
+    rec = self.recon.reconcile_fleet_and_parcels()
+  File "environment/app/recon_checker.py", line 12, in reconcile_fleet_and_parcels
+    raise NotImplementedError("Parity reconciler not implemented")
+NotImplementedError: Parity reconciler not implemented
+
+======================================================================
+ERROR: test_35_full_recovery_atomic_rollback_on_locks_failure (test_outputs.RouteRecoverTests.test_35_full_recovery_atomic_rollback_on_locks_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 293, in test_35_full_recovery_atomic_rollback_on_locks_failure
+    self.assertEqual(self.dlq.get_checkpoint("main"), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "environment/app/dlq_replay.py", line 14, in get_checkpoint
+    raise NotImplementedError("Checkpoint reader not implemented")
+NotImplementedError: Checkpoint reader not implemented
+
+======================================================================
+ERROR: test_36_full_recovery_atomic_rollback_on_dlq_failure (test_outputs.RouteRecoverTests.test_36_full_recovery_atomic_rollback_on_dlq_failure)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 304, in test_36_full_recovery_atomic_rollback_on_dlq_failure
+    self.assertEqual(self.dlq.get_checkpoint("main"), 0)
+                     ~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "environment/app/dlq_replay.py", line 14, in get_checkpoint
+    raise NotImplementedError("Checkpoint reader not implemented")
+NotImplementedError: Checkpoint reader not implemented
+
+======================================================================
+ERROR: test_37_audit_chain_detects_forged_prev_hash (test_outputs.RouteRecoverTests.test_37_audit_chain_detects_forged_prev_hash)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 308, in test_37_audit_chain_detects_forged_prev_hash
+    self.ctl.append_audit_event("ev.one", "sre", {"k": 1}, "2026-12-30T12:00:00Z")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/incident_ctl.py", line 35, in append_audit_event
+    raise NotImplementedError("Audit chain append not implemented")
+NotImplementedError: Audit chain append not implemented
+
+======================================================================
+ERROR: test_38_audit_chain_detects_payload_tamper (test_outputs.RouteRecoverTests.test_38_audit_chain_detects_payload_tamper)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 321, in test_38_audit_chain_detects_payload_tamper
+    self.ctl.append_audit_event("ev.one", "sre", {"released": 95}, "2026-12-30T12:00:00Z")
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "environment/app/incident_ctl.py", line 35, in append_audit_event
+    raise NotImplementedError("Audit chain append not implemented")
+NotImplementedError: Audit chain append not implemented
+
+======================================================================
+ERROR: test_39_recon_ignores_cancelled_manifest_in_parcel_totals (test_outputs.RouteRecoverTests.test_39_recon_ignores_cancelled_manifest_in_parcel_totals)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 331, in test_39_recon_ignores_cancelled_manifest_in_parcel_totals
+    rec = self.recon.reconcile_fleet_and_parcels()
+  File "environment/app/recon_checker.py", line 12, in reconcile_fleet_and_parcels
+    raise NotImplementedError("Parity reconciler not implemented")
+NotImplementedError: Parity reconciler not implemented
+
+======================================================================
+ERROR: test_40_end_to_end_full_recovery_all_3_incidents (test_outputs.RouteRecoverTests.test_40_end_to_end_full_recovery_all_3_incidents)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 335, in test_40_end_to_end_full_recovery_all_3_incidents
+    res = self.ctl.run_full_recovery("2026-12-30T12:00:00Z", actor="sre_oncall")
+  File "environment/app/incident_ctl.py", line 48, in run_full_recovery
+    raise NotImplementedError("Atomic full recovery not implemented")
+NotImplementedError: Atomic full recovery not implemented
+
+======================================================================
+FAIL: test_09_create_manifest_rejects_non_positive_weight (test_outputs.RouteRecoverTests.test_09_create_manifest_rejects_non_positive_weight)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 86, in test_09_create_manifest_rejects_non_positive_weight
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_10_create_manifest_rejects_non_positive_parcels (test_outputs.RouteRecoverTests.test_10_create_manifest_rejects_non_positive_parcels)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 94, in test_10_create_manifest_rejects_non_positive_parcels
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_11_create_manifest_rejects_unknown_hub_or_vehicle (test_outputs.RouteRecoverTests.test_11_create_manifest_rejects_unknown_hub_or_vehicle)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 100, in test_11_create_manifest_rejects_unknown_hub_or_vehicle
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_12_create_manifest_normalizes_utc_timestamp (test_outputs.RouteRecoverTests.test_12_create_manifest_normalizes_utc_timestamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 109, in test_12_create_manifest_normalizes_utc_timestamp
+    self.assertEqual(m["updated_at_utc"], "2026-12-30T00:00:00Z")
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: '2026-12-30T08:00:00+08:00' != '2026-12-30T00:00:00Z'
+- 2026-12-30T08:00:00+08:00
+?             ^      ^^^^^^
++ 2026-12-30T00:00:00Z
+?             ^      ^
+
+
+======================================================================
+FAIL: test_13_create_manifest_rejects_naive_timestamp (test_outputs.RouteRecoverTests.test_13_create_manifest_rejects_naive_timestamp)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 112, in test_13_create_manifest_rejects_naive_timestamp
+    with self.assertRaises(ValueError):
+         ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: ValueError not raised
+
+======================================================================
+FAIL: test_28_dlq_replay_12_threads_idempotent (test_outputs.RouteRecoverTests.test_28_dlq_replay_12_threads_idempotent)
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "tests/test_outputs.py", line 243, in test_28_dlq_replay_12_threads_idempotent
+    self.assertEqual(errors, [])
+    ~~~~~~~~~~~~~~~~^^^^^^^^^^^^
+AssertionError: Lists differ: [NotImplementedError('Idempotent DLQ repla[697 chars]ed')] != []
+
+First list contains 12 additional elements.
+First extra element 0:
+NotImplementedError('Idempotent DLQ replay not implemented')
+
+Diff is 785 characters long. Set self.maxDiff to None to see it.
+
+----------------------------------------------------------------------
+Ran 40 tests in 0.326s
+
+FAILED (failures=6, errors=26)
